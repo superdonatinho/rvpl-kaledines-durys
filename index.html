@@ -25,9 +25,14 @@ button.action{border:0;border-radius:999px;padding:12px 19px;font:600 13px Arial
 .close{position:absolute;right:15px;top:12px;border:0;background:transparent;font-size:25px;color:#627078;cursor:pointer}
 @media(max-width:620px){.wrap{padding-top:26px}.doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.door{min-height:180px}.symbol{font-size:36px}.sub{font-size:14px}}
 @media(max-width:360px){.door{min-height:155px;padding:18px 8px}.door strong{font-size:12px}}
+
+.music-toggle{position:fixed;right:20px;bottom:18px;z-index:8;border:1px solid #e4bd72aa;border-radius:999px;padding:12px 17px;background:#172b35ed;color:#fff8eb;font:600 13px Arial,sans-serif;letter-spacing:.02em;box-shadow:0 8px 24px #0005;cursor:pointer;backdrop-filter:blur(8px)}
+.music-toggle span{color:#e4bd72;margin-right:6px}.music-toggle[aria-pressed="true"]{background:#a83b45}
+@media(max-width:620px){.music-toggle{right:12px;bottom:12px;padding:11px 14px}}
 </style>
 </head>
 <body>
+<button class="music-toggle" id="musicToggle" type="button" aria-pressed="false"><span>♫</span> Įjungti muziką</button>
 <main class="wrap">
   <header class="top">
     <div class="eyebrow">Respublikinė Vilniaus psichiatrijos ligoninė</div>
@@ -79,6 +84,42 @@ document.getElementById("close").addEventListener("click",closeModal);
 document.getElementById("done").addEventListener("click",closeModal);
 overlay.addEventListener("click",e=>{if(e.target===overlay)closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+// Originali, rami kalėdinė melodija – sugeneruojama naršyklėje, be išorinių įrašų.
+const musicButton=document.getElementById("musicToggle");
+let musicContext=null,musicTimer=null,musicStep=0;
+const melody=[659.25,587.33,523.25,587.33,659.25,659.25,659.25,0,587.33,587.33,587.33,0,659.25,783.99,783.99,0,659.25,587.33,523.25,587.33,659.25,659.25,659.25,659.25,587.33,587.33,659.25,587.33,523.25];
+const chordRoots=[130.81,174.61,146.83,196.00];
+function playBell(freq,when,duration){
+ const osc=musicContext.createOscillator(),gain=musicContext.createGain();
+ osc.type="sine";osc.frequency.setValueAtTime(freq,when);
+ gain.gain.setValueAtTime(0.0001,when);gain.gain.exponentialRampToValueAtTime(0.035,when+0.025);gain.gain.exponentialRampToValueAtTime(0.0001,when+duration);
+ osc.connect(gain);gain.connect(musicContext.destination);osc.start(when);osc.stop(when+duration+0.03);
+}
+function playWarmNote(freq,when,duration){
+ const osc=musicContext.createOscillator(),gain=musicContext.createGain(),filter=musicContext.createBiquadFilter();
+ osc.type="triangle";osc.frequency.setValueAtTime(freq,when);filter.type="lowpass";filter.frequency.value=1300;
+ gain.gain.setValueAtTime(0.0001,when);gain.gain.linearRampToValueAtTime(0.012,when+0.12);gain.gain.exponentialRampToValueAtTime(0.0001,when+duration);
+ osc.connect(filter);filter.connect(gain);gain.connect(musicContext.destination);osc.start(when);osc.stop(when+duration+0.04);
+}
+function scheduleMusic(){
+ if(!musicContext)return;
+ const now=musicContext.currentTime+0.04,stepDuration=0.48;
+ for(let i=0;i<4;i++){
+  const index=(musicStep+i)%melody.length,when=now+i*stepDuration,note=melody[index];
+  if(note)playBell(note,when,0.65);
+  if(index%4===0){const root=chordRoots[Math.floor(index/4)%chordRoots.length];playWarmNote(root,when,1.8);playWarmNote(root*1.5,when+0.03,1.55);}
+ }
+ musicStep=(musicStep+4)%melody.length;
+}
+async function toggleMusic(){
+ if(musicContext&&musicContext.state==="running"){
+  musicContext.suspend();clearInterval(musicTimer);musicTimer=null;musicButton.innerHTML="<span>♫</span> Įjungti muziką";musicButton.setAttribute("aria-pressed","false");return;
+ }
+ if(!musicContext){const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx){musicButton.textContent="Muzika nepalaikoma";return;}musicContext=new AudioCtx();}
+ await musicContext.resume();scheduleMusic();musicTimer=setInterval(scheduleMusic,4*0.48*1000);musicButton.innerHTML="<span>♫</span> Išjungti muziką";musicButton.setAttribute("aria-pressed","true");
+}
+musicButton.addEventListener("click",toggleMusic);
 </script>
 </body>
 </html>
