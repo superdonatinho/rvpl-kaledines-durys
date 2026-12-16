@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172b35">
+<title>RVPL | Kalėdinės durys</title>
+<style>
+:root{--ink:#172b35;--deep:#10232d;--red:#a83b45;--gold:#e4bd72;--cream:#fff8eb;--muted:#a9bbc0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 0%,#34515a 0,#1b3540 42%,#10232d 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:39px 39px}
+.wrap{width:min(1040px,92vw);margin:auto;padding:34px 0 52px}.top{text-align:center}.eyebrow{font:600 11px/1.5 Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(36px,6vw,66px);font-weight:500;line-height:1.02;margin:12px 0 10px;text-shadow:0 4px 24px #0005}.sub{font:15px/1.6 Arial,sans-serif;color:#d4e0dc;max-width:620px;margin:0 auto}
+.rule{width:90px;height:1px;background:var(--gold);margin:24px auto 28px}
+.intro{font:14px/1.6 Arial,sans-serif;color:#d3dfdc;text-align:center;margin:0 auto 28px;max-width:580px}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:790px;margin:0 auto}
+.door{position:relative;min-height:220px;border:1px solid #d9b86b88;border-radius:120px 120px 12px 12px;background:linear-gradient(145deg,#b34a50,#7c2935 75%);box-shadow:inset 0 0 0 7px #ffffff0c,0 16px 30px #0004;color:#fff8eb;cursor:pointer;transition:transform .2s,filter .2s;padding:24px 12px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.door:hover{transform:translateY(-5px);filter:brightness(1.12)}.door:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.num{font:12px Arial,sans-serif;letter-spacing:.2em;color:#f5d99b}.symbol{font-size:42px;filter:drop-shadow(0 3px 4px #0004)}.door strong{font:600 14px Arial,sans-serif;letter-spacing:.04em}
+.note{text-align:center;color:#a9bbc0;font:12px Arial,sans-serif;margin:22px 0 0}
+.footer{text-align:center;margin-top:40px;color:#a9bbc0;font:12px/1.6 Arial,sans-serif}.footer b{color:var(--gold);font-weight:500}
+.overlay{position:fixed;inset:0;background:#08151ddd;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.overlay.show{display:flex}
+.modal{width:min(520px,100%);background:var(--cream);color:var(--ink);border-radius:18px;padding:34px 28px 26px;text-align:center;box-shadow:0 24px 90px #0008;position:relative}.modal .emoji{font-size:42px}.modal h2{font-size:30px;font-weight:500;margin:12px 0}.modal p{font:15px/1.65 Arial,sans-serif;color:#40535a}.answer{margin:18px 0;padding:14px;border-radius:10px;background:#efe5d3;font:14px/1.6 Arial,sans-serif;display:none}.answer.show{display:block}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+button.action{border:0;border-radius:999px;padding:12px 19px;font:600 13px Arial,sans-serif;cursor:pointer;background:var(--red);color:white}button.secondary{background:#e8dfd1;color:var(--ink)}
+.close{position:absolute;right:15px;top:12px;border:0;background:transparent;font-size:25px;color:#627078;cursor:pointer}
+@media(max-width:620px){.wrap{padding-top:26px}.doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.door{min-height:180px}.symbol{font-size:36px}.sub{font-size:14px}}
+@media(max-width:360px){.door{min-height:155px;padding:18px 8px}.door strong{font-size:12px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="eyebrow">Respublikinė Vilniaus psichiatrijos ligoninė</div>
+    <h1>Kalėdinės durys</h1>
+    <p class="sub">Už kiekvienų durų – maža užduotis, netikėtumas arba šventinis palinkėjimas.</p>
+    <div class="rule"></div>
+  </header>
+  <p class="intro">Pasirink vienas duris. Nėra laimėtojų ir pralaimėtojų – tik kelios minutės geros nuotaikos ir šventinio žaidimo.</p>
+  <section class="doors" aria-label="Šešios kalėdinės durys">
+    <button class="door" data-door="0"><span class="num">01</span><span class="symbol">❄</span><strong>Paslaptis</strong></button>
+    <button class="door" data-door="1"><span class="num">02</span><span class="symbol">🎄</span><strong>Greitas iššūkis</strong></button>
+    <button class="door" data-door="2"><span class="num">03</span><span class="symbol">♥</span><strong>Gerumo misija</strong></button>
+    <button class="door" data-door="3"><span class="num">04</span><span class="symbol">♫</span><strong>Atspėk dainą</strong></button>
+    <button class="door" data-door="4"><span class="num">05</span><span class="symbol">✦</span><strong>RVPL iššūkis</strong></button>
+    <button class="door" data-door="5"><span class="num">06</span><span class="symbol">🎁</span><strong>Slapta dovana</strong></button>
+  </section>
+  <p class="note">Pasirink vienas duris ir atverk savo kalėdinę staigmeną.</p>
+  <footer class="footer"><b>Mažos akimirkos kuria didelę bendrystę.</b><br>Gražių ir jaukių švenčių!</footer>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <section class="modal">
+    <button class="close" id="close" aria-label="Uždaryti">×</button>
+    <div class="emoji" id="modalEmoji">✨</div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+    <div class="answer" id="answer"></div>
+    <div class="actions">
+      <button class="action" id="reveal">Atverti atsakymą</button>
+      <button class="action secondary" id="done">Puiku!</button>
+    </div>
+  </section>
+</div>
+<script>
+const missions=[
+ {emoji:"🧩",title:"Kalėdinė mįslė",text:"Kas turi daug lapų, bet nėra medis, ir gruodį dažnai tampa švenčių laukimo dalimi?",answer:"Advento kalendorius!"},
+ {emoji:"⏱️",title:"Greitas iššūkis",text:"Per 10 sekundžių mintyse sugalvok tris dalykus, kurie tau labiausiai kuria Kalėdų nuotaiką.",answer:"Nėra vieno teisingo atsakymo – svarbiausia, kas tau suteikia šventinio džiaugsmo."},
+ {emoji:"❤️",title:"Gerumo misija",text:"Pagalvok apie kolegą, kuriam norėtum padėkoti už šiuos metus. Jei gali – pasakyk jam tai šiandien.",answer:"Kartais keli nuoširdūs žodžiai yra pati gražiausia dovana."},
+ {emoji:"🎵",title:"Atspėk kalėdinę dainą",text:"Užuomina: skamba varpeliai, rogės skrieja per sniegą, o dainoje kartojamas žodis „jingle“.",answer:"„Jingle Bells“!"},
+ {emoji:"🏥",title:"RVPL iššūkis",text:"Pasirink vieną žodį, kuris, tavo nuomone, geriausiai apibūdina gerą komandą.",answer:"Pasitikėjimas? Palaikymas? Bendrystė? Kiekvienas atsakymas prasmingas."},
+ {emoji:"🎁",title:"Slapta dovana",text:"Šiandien tau skirta maža virtuali dovana.",answer:"Tegul šventinis laikotarpis atneša daugiau ramybės, šviesos, artumo ir mažų džiaugsmų. Ačiū, kad esi RVPL bendruomenės dalis. Gražių švenčių!"}
+];
+const overlay=document.getElementById("overlay"), title=document.getElementById("modalTitle"), emoji=document.getElementById("modalEmoji"), txt=document.getElementById("modalText"), answer=document.getElementById("answer"), reveal=document.getElementById("reveal");
+document.querySelectorAll(".door").forEach(btn=>btn.addEventListener("click",()=>{
+ const m=missions[Number(btn.dataset.door)];emoji.textContent=m.emoji;title.textContent=m.title;txt.textContent=m.text;answer.textContent=m.answer;answer.classList.remove("show");reveal.hidden=false;overlay.classList.add("show");
+}));
+reveal.addEventListener("click",()=>{answer.classList.add("show");reveal.hidden=true;});
+function closeModal(){overlay.classList.remove("show")}
+document.getElementById("close").addEventListener("click",closeModal);
+document.getElementById("done").addEventListener("click",closeModal);
+overlay.addEventListener("click",e=>{if(e.target===overlay)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+</script>
+</body>
+</html>
